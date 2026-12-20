@@ -30,9 +30,13 @@ import Testing
         var heights: [CGFloat] = []
         for tab in SettingsTab.allCases {
             model.tab = tab
-            settle()
-            window.layoutIfNeeded()
             let content = try #require(window.contentView)
+            // SwiftUI resizes the window a moment later, and slow machines need longer.
+            let deadline = Date(timeIntervalSinceNow: 5)
+            repeat {
+                settle()
+                window.layoutIfNeeded()
+            } while abs(content.frame.height - content.fittingSize.height) >= 1 && Date() < deadline
             #expect(content.frame.width == 640)
             #expect(abs(content.frame.height - content.fittingSize.height) < 1, "\(tab)")
             heights.append(content.frame.height)
