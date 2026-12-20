@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select the newest Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
+      - name: Lint
+        run: swift format lint --strict --recursive Package.swift Sources Tests
+      - name: Test
+        run: swift test
+      - name: Bundle
+        run: UNIVERSAL=1 scripts/bundle.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hintkey-unsigned
+          path: dist
+          retention-days: 7
+
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck scripts/*.sh

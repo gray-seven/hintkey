@@ -1,0 +1,22 @@
+<!doctype html><html lang=en><meta charset=utf8><link rel=stylesheet href=fonts/fonts.css><link rel=stylesheet href=../ui/ui.css><style id=s></style><style>
+body{width:1600px;background:#060606}.half{width:1600px;height:900px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.5 "Space Mono"}
+.half>*{position:absolute}.sws{display:flex}.sws div{box-sizing:border-box;width:92px;height:96px;padding:8px;font:700 10.5px/1.5 "Space Mono";border:1px solid var(--rule)}
+h5{margin:0;font:700 13px "Space Mono";color:var(--muted)}.hr{height:1px;background:var(--rule)}
+</style><body><script src=../tokens/tokens.js></script><script src=kit.js></script><script src=../tools/hint.js></script><script src=../tools/mouse.js></script><script src=../icon/icon.js></script><script>
+s.textContent=KIT_CSS;const lum=h=>{const f=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);return .2126*f[0]+.7152*f[1]+.0722*f[2]};
+for(const th of ['acid','poster']){const t=SYS.themes[th],c=t.color,acid=th==='acid',at=(x,y,h)=>`<div style="left:${x}px;top:${y}px">${h}</div>`;
+ const sw=['bg','surface','ink','muted','accent','secondary','tertiary'].filter(k=>!acid||!['secondary','tertiary'].includes(k)).map(k=>`<div style="background:${c[k]};color:${lum(c[k])>.18?'#000':'#fff'}">${k}<br>${c[k]}</div>`).join('');
+ document.body.insertAdjacentHTML('beforeend',`<div class="half ${th}">
+ ${at(48,40,`<div style="font-size:${acid?104:84}px"><span class=disp data-t="${acid?'Acid':'Space-Age'}">${acid?'Acid':'Space-Age'}</span><span class=disp data-t="${acid?'Bulletin':'Poster'}">${acid?'Bulletin':'Poster'}</span></div>`)}
+ ${at(48,262,`<div style="width:640px">${acid?'Dark, default':'Light'}. ${t.display.family} ${t.display.weight}${acid?' at width 125, offset outline':', solid offset'}. Space Mono for labels and text.</div>`)}
+ ${at(48,322,`<h5>Colour</h5><div class=sws style="margin-top:10px">${sw}</div>`)}
+ ${at(48,476,`<h5>Halftone, true dot size</h5><svg width=560 height=90 style="margin-top:10px">${halftone(0,0,560,90,11,t.halftone.angle,x=>x/560,acid?c.ink:c.secondary)}</svg>`)}
+ ${at(48,612,`<h5>Ruler</h5><svg width=560 height=14 style="margin-top:10px">${ruler(560,c.ink)}</svg>`)}
+ ${at(48,684,`<h5>Controls</h5><div style="display:flex;gap:16px;align-items:center;margin-top:12px"><div class=btn>Primary</div><div class="btn q">Quiet</div><div class=seg><div>S</div><div class=on>M</div><div>L</div></div><div class="sw on"></div><div class=sw></div><div class=kb><span>⌃</span><span>⌥</span><span>F</span></div></div>`)}
+ ${at(48,790,`<h5>Type</h5><div style="display:flex;gap:28px;align-items:baseline;margin-top:6px"><span style="font:700 24px 'Space Mono'">Title 24</span><span style="font:700 13px 'Space Mono'">Label 13</span><span>Text 14</span><span style="font:13px system-ui">System 13 for help text</span></div>`)}
+ ${at(720,60,`<h5>Icon: family squircle, black or teal ground, one accent</h5>${iconSVG(330,{theme:th})}`)}
+ ${at(1080,300,iconSVG(128,{theme:th}))}${at(1220,335,iconSVG(64,{theme:th}))}${at(1296,352,iconSVG(32,{theme:th}))}
+ ${at(1090,90,`<h5>Character linework</h5><div style="width:420px;margin-top:8px">13 / 9 / 6 strokes on a 1024 board. Ringed lens eyes. Grille mouth. Rivets. Dashed flexible limbs. Halftone on the shadow side. One accent part only.</div>`)}
+ <div style="left:720px;top:430px;width:880px;height:470px;overflow:hidden">${acid?`<svg width=880 height=470 style="position:absolute">${floorGrid(880,470,c.ink,{horizon:70,rows:10,cols:18,opacity:.2})}</svg>`:`<svg width=880 height=470 style="position:absolute">${halftone(300,0,580,330,15,30,(x,y)=>Math.max(0,(x-380)/500)*(1-y/330),c.accent,.5)}</svg>`}${bedSVG(880,470,{theme:th,cx:300,foldY:330,k:.46,rows:2})}</div>
+ ${grainSVG(1600,900,t.grain,acid?'1 1 1':'.35 .27 .16')}</div>`)}
+</script>

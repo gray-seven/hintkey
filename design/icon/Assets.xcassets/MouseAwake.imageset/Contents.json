@@ -1,0 +1,40 @@
+{
+  "images": [
+    {
+      "filename": "MouseAwake.png",
+      "idiom": "mac",
+      "scale": "1x"
+    },
+    {
+      "filename": "MouseAwake@2x.png",
+      "idiom": "mac",
+      "scale": "2x"
+    },
+    {
+      "filename": "MouseAwake-dark.png",
+      "idiom": "mac",
+      "scale": "1x",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
+    },
+    {
+      "filename": "MouseAwake-dark@2x.png",
+      "idiom": "mac",
+      "scale": "2x",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

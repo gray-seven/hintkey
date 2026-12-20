@@ -1,0 +1,38 @@
+/* Window chrome and controls for the desktop family. Values come from system/desktop.tokens.json. */
+.acid { --bg:#060606; --surface:#101011; --raised:#1A1A1B; --ink:#F3EFE6; --muted:#A39E95; --rule:#3A3936; --accent:#FF2D8A; --on:#060606; --r:2px; --rp:2px; --b:1px; }
+.poster { --bg:#EFE2C6; --surface:#F7EDD8; --raised:#FFF8E9; --ink:#1B2232; --muted:#5F584A; --rule:#B9AD95; --accent:#D94E22; --on:#1B2232; --r:8px; --rp:14px; --b:1.5px; }
+body { margin:0; background:#77808C; }
+.win { position:relative; width:640px; background:var(--bg); color:var(--ink); border-radius:12px; overflow:hidden; box-shadow:0 0 0 1px rgba(0,0,0,.5),0 24px 60px rgba(0,0,0,.4); font:13px/1.45 system-ui,sans-serif; box-sizing:border-box; }
+.win * { box-sizing:border-box; }
+.acid.win { box-shadow:0 0 0 1px #4A4946,0 24px 60px rgba(0,0,0,.5); }
+.tl { position:absolute; left:14px; top:14px; display:flex; gap:8px; z-index:5; }
+.tl i { width:12px; height:12px; border-radius:6px; background:#FF5F57; } .tl i:nth-child(2) { background:#FEBC2E; } .tl i:nth-child(3) { background:#28C840; }
+.tabs { height:44px; padding-left:92px; display:flex; align-items:stretch; border-bottom:var(--b) solid var(--rule); gap:4px; }
+.tabs div { display:grid; place-items:center; padding:0 14px; color:var(--muted); position:relative; font:700 12px "Space Mono"; }
+.tabs .on { color:var(--ink); }
+.tabs .on::after { content:""; position:absolute; bottom:6px; width:18px; height:3px; border-radius:2px; background:var(--accent); }
+.body { padding:22px 24px 24px; }
+h4 { font:700 12px "Space Mono"; margin:0 0 8px; color:var(--muted); }
+.panel { border:var(--b) solid var(--rule); background:var(--surface); border-radius:var(--rp); margin-bottom:20px; }
+.poster .panel { border-color:var(--ink); }
+.row { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:11px 14px; min-height:46px; }
+.row + .row { border-top:1px solid var(--rule); }
+.row small { display:block; font-size:12px; color:var(--muted); }
+.kb { display:flex; gap:4px; }
+.kb span { min-width:26px; height:26px; padding:0 6px; display:grid; place-items:center; border:var(--b) solid var(--ink); border-bottom-width:3px; border-radius:3px; font:700 13px system-ui; background:var(--raised); }
+.seg { display:flex; border:var(--b) solid var(--ink); border-radius:var(--r); overflow:hidden; font:700 12px "Space Mono"; }
+.seg div { padding:5px 13px; } .seg div + div { border-left:1px solid var(--rule); } .seg .on { background:var(--ink); color:var(--bg); }
+.sw { width:38px; height:22px; border:var(--b) solid var(--ink); border-radius:11px; position:relative; flex:none; }
+.sw::after { content:""; position:absolute; width:14px; height:14px; border-radius:7px; background:var(--ink); left:3px; top:calc(50% - 7px); }
+.sw.on { background:var(--accent); border-color:var(--accent); } .sw.on::after { left:auto; right:3px; background:var(--on); }
+.btn { display:inline-block; font:700 13px "Space Mono"; padding:11px 18px; border-radius:var(--r); background:var(--accent); color:var(--on); }
+.poster .btn { border:1.5px solid var(--ink); box-shadow:3px 3px 0 var(--ink); }
+.btn.q { background:transparent; color:var(--ink); border:var(--b) solid var(--ink); box-shadow:none; padding:6px 12px; font-size:12px; }
+.field { font:700 13px "Space Mono"; letter-spacing:.06em; border:var(--b) solid var(--ink); border-radius:var(--r); background:var(--raised); padding:6px 10px; }
+.prev { display:grid; grid-template-columns:repeat(4,1fr); height:104px; overflow:hidden; border-radius:calc(var(--rp) - 1px); }
+.prev div { position:relative; }
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:20px; }
+.card { border:var(--b) solid var(--rule); border-radius:var(--rp); background:var(--surface); padding:12px 12px 10px; font:700 12px "Space Mono"; position:relative; }
+.card.on { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); } .card.on::after { content:""; position:absolute; right:10px; bottom:14px; width:16px; height:4px; border-radius:2px; background:var(--accent); }
+.card .pv { height:44px; display:flex; gap:4px; align-items:center; margin-bottom:6px; }
+.h { font-size:30px; margin-bottom:16px; } .poster .h { font-size:24px; }

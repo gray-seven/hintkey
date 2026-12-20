@@ -1,0 +1,31 @@
+{
+  "$description": "Shared design system for the gray-seven desktop apps. Units: pt, ms.",
+  "version": "1.0.0",
+  "default": { "dark": "acid", "light": "poster" },
+  "themes": {
+    "acid": {
+      "name": "Acid Bulletin", "scheme": "dark",
+      "color": { "bg": "#060606", "surface": "#101011", "raised": "#1A1A1B", "ink": "#F3EFE6", "muted": "#8F8A82", "rule": "#3A3936", "accent": "#FF2D8A", "onAccent": "#060606", "secondary": "#F3EFE6", "tertiary": "#8F8A82" },
+      "accentAlt": "#FF4A1C",
+      "display": { "family": "Archivo", "weight": 900, "width": 125, "case": "upper", "offset": "outline", "offsetEm": [0.045, 0.04], "strokeEm": 0.014 },
+      "radius": { "control": 2, "panel": 2, "window": 12 }, "border": 1,
+      "halftone": { "cell": 4.2, "angle": 45 }, "grain": 0.10
+    },
+    "poster": {
+      "name": "Space-Age Poster", "scheme": "light",
+      "color": { "bg": "#EFE2C6", "surface": "#F7EDD8", "raised": "#FFF8E9", "ink": "#1B2232", "muted": "#5F584A", "rule": "#B9AD95", "accent": "#D94E22", "onAccent": "#1B2232", "secondary": "#1F6B67", "tertiary": "#E3A42B" },
+      "display": { "family": "Unbounded", "weight": 800, "width": 100, "case": "upper", "offset": "solid", "offsetEm": [0.045, 0.045] },
+      "radius": { "control": 8, "panel": 14, "window": 12 }, "border": 1.5,
+      "halftone": { "cell": 4.2, "angle": 30 }, "grain": 0.10
+    }
+  },
+  "type": {
+    "label": { "family": "Space Mono", "weight": 700, "case": "upper", "tracking": 0.08 },
+    "body": { "family": "Space Mono", "weight": 400, "case": "sentence", "tracking": 0 },
+    "ui": { "family": "system", "note": "Settings rows, long help text and error messages" },
+    "size": { "display": 44, "title": 24, "body": 13, "label": 11, "caption": 10.5 }
+  },
+  "space": [4, 8, 12, 16, 24, 32, 48],
+  "character": { "stroke": 13, "strokeInner": 9, "strokeFine": 6, "artboard": 1024, "rule": "One accent-coloured part per character. Ringed lens eyes, rivets, speaker-grille mouth, dashed flexible limbs, halftone belly. Never reuse Parsec." },
+  "motion": { "instant": 0, "quick": 60, "base": 160, "stamp": { "ms": 380, "fromScale": 1.35, "damping": 0.55 } }
+}

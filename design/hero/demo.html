@@ -1,0 +1,39 @@
+<!doctype html><html lang=en><meta charset=utf8><link rel=stylesheet href=../system/fonts/fonts.css><style id=s></style><style>
+body{margin:0;width:960px;height:600px;position:relative;overflow:hidden;background:#060606;color:#F3EFE6;font-family:"Space Mono"}
+#w{position:absolute;left:30px;top:26px;width:980px;height:610px;transform:scale(.918);transform-origin:0 0}
+#w .app{height:530px}
+#strip{position:absolute;left:0;right:0;bottom:0;height:72px;background:#060606;border-top:1px solid #3A3936;z-index:20;display:flex;align-items:center;gap:18px;padding:0 30px}
+#keys:empty{display:none}#cap{font:700 17px "Space Mono"}#keys{display:flex;gap:7px;min-width:20px}
+.k{min-width:22px;height:30px;border:1.5px solid #F3EFE6;border-bottom-width:4px;border-radius:3px;display:grid;place-items:center;font:700 16px "Space Mono";padding:0 5px;box-sizing:content-box}.k.d{background:#FF2D8A;border-color:#FF2D8A;color:#060606;border-bottom-width:1.5px;margin-top:2.5px}
+#m{position:absolute;right:0;bottom:0;width:190px;height:150px;z-index:21}
+#end{position:absolute;inset:0;z-index:30;background:#060606;display:none}
+</style><body><div id=w></div><div id=strip><div id=keys></div><div id=cap></div></div><div id=end></div>
+<script src=../tokens/tokens.js></script><script src=../system/kit.js></script><script src=../tools/hint.js></script><script src=../tools/mouse.js></script><script src=../tools/mockapp.js></script><script src=../tools/demo.js></script><script>
+s.textContent=APP_CSS+DEMO_CSS+KIT_CSS+'.sbar{bottom:auto;top:300px}';
+const d=new Demo(w,{size:'large',theme:'acid',dark:true,scale:.918});
+end.innerHTML=`<svg width=960 height=600 style="position:absolute">${floorGrid(960,440,'#F3EFE6',{horizon:230,rows:9,cols:16,opacity:.2})}</svg><div class=acid style="position:absolute;left:44px;top:46px;font-size:74px"><span class=disp data-t="Let the">Let the</span><span class=disp data-t="mouse sleep">mouse sleep</span></div>${bedSVG(960,600,{theme:'acid',cx:700,foldY:470,k:.40})}`;
+// Storyboard. Each entry holds until the next. keys: label, '*' prefix = being pressed.
+const H={on:1},SB=[
+ [0.0,{},[],'Every button, from the keyboard'],
+ [1.0,{...H,t0:1.0},['*⌃','*⌥','*F'],'Show labels'],
+ [1.5,{...H},[],'Show labels'],
+ [2.3,{...H,typed:'G'},['*G'],'Type a label'],
+ [2.75,{...H,typed:'G'},['G'],'Type a label'],
+ [3.0,{...H,typed:'GJ',press:'Drop the retry loop'},['G','*J'],'Type a label'],
+ [3.1,{sel:'Drop the retry loop'},['G','*J'],'It clicks'],
+ [3.4,{sel:'Drop the retry loop'},['G','J'],'It clicks'],
+ [4.2,{...H,sel:'Drop the retry loop',t0:4.2},['*⌃','*⌥','*F'],'Hold ⇧ to right-click'],
+ [4.7,{...H,sel:'Drop the retry loop',mode:'right'},['*⇧'],'Hold ⇧ to right-click'],
+ [5.2,{...H,sel:'Drop the retry loop',mode:'right',typed:'H'},['*⇧','*H'],'Hold ⇧ to right-click'],
+ [5.6,{sel:'Drop the retry loop',menu:'Parse hotkeys once'},['*⇧','H','*J'],'Hold ⇧ to right-click'],
+ [6.5,{sel:'Drop the retry loop',query:'',on:1,none:1},['*⌃','*⌥','*/'],'Or search by name'],
+ [6.9,{sel:'Drop the retry loop',query:'m',on:1},['*M'],'Or search by name'],
+ [7.05,{sel:'Drop the retry loop',query:'me',on:1},['M','*E'],'Or search by name'],
+ [7.2,{sel:'Drop the retry loop',query:'mer',on:1},['M','E','*R'],'Or search by name'],
+ [7.9,{sel:'Drop the retry loop',merged:1},['*↩'],'It clicks'],
+ [8.5,{end:1},[],'']];
+window.seek=t=>{let i=SB.length-1;while(SB[i][0]>t+1e-6)i--;const [at,st,k,c]=SB[i];end.style.display=st.end?'block':'none';if(st.end)return;
+ const o={...st};o.t=st.t0!==undefined?(t-st.t0)*1000+30:1e3;if(o.none){o.on=0}d.set(o);
+ keys.innerHTML=k.map(x=>`<div class="k ${x[0]==='*'?'d':''}">${x.replace('*','')}</div>`).join('');cap.textContent=c};
+seek(0);window.SB=SB;
+</script>

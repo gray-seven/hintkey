@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gray-seven/hintkey",
+  "title": "Hintkey",
+  "description": "Lists and clicks what is on a Mac screen through the Accessibility API, without screenshots.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/gray-seven/hintkey",
+  "repository": {
+    "url": "https://github.com/gray-seven/hintkey",
+    "source": "github"
+  }
+}

@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=../system/fonts/fonts.css><script src=../tokens/tokens.js></script><script src=../tools/hint.js></script>
+<style>body{margin:0;background:#fff;font:11px 'Space Mono';color:#111729;width:1200px}.g{display:grid;grid-template-columns:repeat(4,300px)}.c{height:150px;position:relative;overflow:hidden;background-size:cover;background-position:center}.c small{position:absolute;right:6px;bottom:4px;font-size:10px;background:#fff;color:#111;padding:1px 5px;border-radius:3px}.t{font:12px/15px system-ui;padding:6px;color:#222}</style><body><div class=g></div><script>
+const bg=[['white','#fff'],['grey 50%','#808080'],['cream, same as keyline','#F3EFE6'],['label body itself','#060606'],['magenta, same as bar','#FF2D8A'],['photo: reef','url(photos/reef.jpg)'],['photo: city at night','url(photos/city.jpg)'],['photo: nebula','url(photos/nebula.jpg)'],
+['checker 4 px','conic-gradient(#000 25%,#fff 0 50%,#000 0 75%,#fff 0) 0/8px 8px'],['video test bars','linear-gradient(90deg,#c0c0c0 14%,#c0c000 0 28%,#00c0c0 0 42%,#00c000 0 57%,#c000c0 0 71%,#c00000 0 85%,#0000c0 0)'],['dense text, light','#fff','#222'],['dense text, dark','#16181d','#ddd']];
+const g=document.querySelector('.g');for(const [n,b,t] of bg){const d=document.createElement('div');d.className='c';d.style.background=b;if(b.startsWith('url'))d.style.backgroundSize='cover';
+ if(t)d.innerHTML=`<div class=t style="color:${t}">${'let window = NSApp.keyWindow; guard let root = AXUIElement(window) else { return } '.repeat(9)}</div>`;
+ ['acid','poster','contrast'].forEach((th,r)=>['FJ','DK','QO','IL','GK'].forEach((c,i)=>d.append(hintEl(c,16+i*(i>3?54:50),16+r*42,{theme:th,size:['medium','medium','medium','small','large'][i],typed:i==1?1:0,mode:['click','click','right','double','move'][i]}))));
+ d.insertAdjacentHTML('beforeend',`<small>${n}</small>`);g.append(d)}
+</script>

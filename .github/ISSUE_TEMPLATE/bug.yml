@@ -1,0 +1,43 @@
+name: Bug report
+description: Something does not work
+labels: [bug]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: Which app were you using?
+      description: Name and version of the app where hints, search or scrolling failed.
+      placeholder: Finder 26.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: A screenshot with the labels showing helps a lot. Check it for private information first.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: scan
+    attributes:
+      label: Last scan
+      description: Open the Hintkey menu right after the problem and copy the "Last scan" line.
+      placeholder: 84 targets in 61 ms
+  - type: input
+    id: versions
+    attributes:
+      label: Hintkey and macOS version
+      placeholder: Hintkey 0.1.0, macOS 15.2
+    validations:
+      required: true
+  - type: input
+    id: keyboard
+    attributes:
+      label: Keyboard layout or input method
+      description: Only for problems with keys.

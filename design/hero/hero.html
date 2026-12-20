@@ -1,0 +1,25 @@
+<!doctype html><html lang=en><meta charset=utf8><link rel=stylesheet href=../system/fonts/fonts.css><style id=s></style><style>
+body{margin:0;position:relative;overflow:hidden;font-family:"Space Mono"}
+body.acid{background:#060606;color:#F3EFE6;--mut:#8F8A82;--acc:#FF2D8A;--rule:#3A3936}
+body.poster{background:#EFE2C6;color:#1B2232;--mut:#5F584A;--acc:#D94E22;--rule:#B9AD95}
+.w{position:absolute;transform-origin:0 0;width:980px;height:610px}
+.keys{position:absolute;display:flex;gap:30px;font-size:19px}.keys b{color:var(--acc);margin-right:10px}
+.poster .keys b{color:#B23A14}
+</style><body><script src=../tokens/tokens.js></script><script src=../system/kit.js></script><script src=../tools/hint.js></script><script src=../tools/mouse.js></script><script src=../tools/mockapp.js></script><script src=../tools/demo.js></script><script>
+const NAME='hintkey';
+const q=new URLSearchParams(location.search),th=q.get('t')||'acid',acid=th==='acid',soc=q.get('v')==='social',W=soc?1280:1600,H=soc?640:900;
+s.textContent=APP_CSS+DEMO_CSS+KIT_CSS;document.body.className=th;document.body.style.width=W+'px';document.body.style.height=H+'px';
+const line=acid?'#F3EFE6':'#1F6B67',fold=soc?530:742;
+const add=h=>document.body.insertAdjacentHTML('beforeend',h);
+// backdrop: floor grid and a halftone rise behind the window
+add(`<svg width=${W} height=${H} style="position:absolute;left:0;top:0">${floorGrid(W,fold+40,line,{horizon:fold*.56,rows:10,cols:22,opacity:acid?.2:.28})}${halftone(W*.5,0,W*.5,fold,acid?15:17,acid?45:30,(x,y)=>Math.max(0,(x/W-.55))*1.6*(1-y/fold),acid?'#F3EFE6':'#D94E22',acid?.4:.5)}</svg>`);
+const fs=soc?(acid?68:56):(acid?118:100),L=soc?52:68;
+add(`<div style="position:absolute;left:${L}px;top:${soc?40:56}px;right:0;z-index:2">
+ ${soc?`<div style="font:700 26px 'Space Mono';margin-bottom:16px">${NAME}</div>`:''}
+ <div style="font-size:${fs}px"><span class=disp data-t="Let the">Let the</span><span class=disp data-t="mouse">mouse</span><span class=disp data-t="sleep">sleep</span></div>
+ <p style="font-size:${soc?18:21}px;line-height:1.45;margin:${soc?18:30}px 0 0;width:${soc?480:700}px">${soc?'Click anything on your Mac by typing its label. Free and open source.':'Press a shortcut, type the label, and it clicks.<br>Every button on your Mac, from the keyboard.'}</p></div>`);
+add('<div class=w id=w></div>');
+const d=new Demo(w,{size:'large',dark:acid,theme:th});d.set({on:1});const k=soc?.96:1.2;w.style.cssText=`left:${soc?610:780}px;top:${soc?52:70}px;transform:scale(${k});z-index:3`;
+add(`<div style="position:absolute;inset:0;z-index:9">${bedSVG(W,H,{theme:th,cx:soc?420:505,foldY:fold,k:soc?.27:.40})}</div>`);
+add(grainSVG(W,H,acid?.10:.11,acid?'1 1 1':'.35 .27 .16'));
+</script>

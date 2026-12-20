@@ -1,0 +1,162 @@
+{
+  "$description": "hintkey tokens. Sits on top of design/system/desktop.tokens.json. Edit here, then run `python3 design/tools/gen_tokens.py`. Units: pt, ms.",
+  "version": "1.0.0",
+  "color": {
+    "black": "#060606",
+    "cream": "#F3EFE6",
+    "magenta": "#FF2D8A",
+    "paper": "#F7EDD8",
+    "navy": "#1B2232",
+    "teal": "#1F6B67",
+    "vermilion": "#D94E22"
+  },
+  "theme": {
+    "acid": {
+      "body": "#060606",
+      "text": "#FFFFFF",
+      "typed": "#8F8A82",
+      "bar": "#FF2D8A",
+      "keyline": "#F3EFE6",
+      "halo": "#060606",
+      "shadowAlpha": 0.35
+    },
+    "poster": {
+      "body": "#FFF8E9",
+      "text": "#1B2232",
+      "typed": "#77705F",
+      "bar": "#D94E22",
+      "keyline": "#1B2232",
+      "halo": "#FFF8E9",
+      "shadowAlpha": 0.3
+    },
+    "contrast": {
+      "body": "#000000",
+      "text": "#FFFFFF",
+      "typed": "#A8A8A8",
+      "bar": "#FFD91A",
+      "keyline": "#FFFFFF",
+      "halo": "#000000",
+      "shadowAlpha": 0
+    }
+  },
+  "label": {
+    "font": "SpaceMono-Bold",
+    "fontFallback": "monospacedSystemFont bold",
+    "uppercase": true,
+    "size": {
+      "small": {
+        "font": 10,
+        "height": 16,
+        "padX": 3.5,
+        "advance": 6.8,
+        "radius": 2,
+        "barW": 5.5,
+        "barH": 1.5,
+        "baseline": 10.5
+      },
+      "medium": {
+        "font": 12,
+        "height": 19,
+        "padX": 4,
+        "advance": 8,
+        "radius": 2.5,
+        "barW": 6.5,
+        "barH": 2,
+        "baseline": 12.5
+      },
+      "large": {
+        "font": 15,
+        "height": 24,
+        "padX": 5,
+        "advance": 9.8,
+        "radius": 3,
+        "barW": 8,
+        "barH": 2.5,
+        "baseline": 15.5
+      }
+    },
+    "keyline": {
+      "normal": 1,
+      "contrast": 2
+    },
+    "halo": {
+      "normal": 0.5,
+      "contrast": 1
+    },
+    "shadow": {
+      "y": 1,
+      "blur": 2
+    },
+    "barBottomInset": 2.5,
+    "recommendedAlphabet": "fjdkslaghrueiovncpt"
+  },
+  "motion": {
+    "appear": {
+      "ms": 60,
+      "curve": [
+        0.2,
+        0.9,
+        0.3,
+        1.0
+      ],
+      "fromOffsetY": -2,
+      "fromOpacity": 0,
+      "stagger": 0
+    },
+    "advance": {
+      "ms": 50,
+      "curve": [
+        0.3,
+        0.0,
+        0.1,
+        1.0
+      ]
+    },
+    "reject": {
+      "ms": 0
+    },
+    "press": {
+      "ms": 70,
+      "curve": [
+        0.2,
+        0.0,
+        0.4,
+        1.0
+      ],
+      "offsetY": 1.5
+    },
+    "dismiss": {
+      "ms": 40,
+      "curve": [
+        0.4,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    "reduceMotion": "all durations 0, no offset"
+  },
+  "window": {
+    "settings": {
+      "width": 640,
+      "height": 480,
+      "sidebar": 168
+    },
+    "onboarding": {
+      "width": 620,
+      "height": 460,
+      "art": 250
+    },
+    "searchBar": {
+      "width": 420,
+      "height": 44,
+      "radius": 12,
+      "bottomInset": 72
+    }
+  },
+  "brand": {
+    "display": "Archivo Black Expanded (wght 900, wdth 125)",
+    "label": "SpaceMono-Bold",
+    "body": "SpaceMono-Regular"
+  }
+}

@@ -1,0 +1,5 @@
+// iconSVG(px, {theme, detail, flat}): the family icon squircle with the sleeping mouse. Detail follows pixel size.
+function iconSVG(px,o={}){const id='q'+(iconSVG.n=(iconSVG.n||0)+1),th=o.theme||'acid',P=PAL[th],d=o.detail??(px>=200?2:px>=48?1:0),q=squircle(100,100,824);
+  const art=mouseArt({theme:th,detail:d,label:d===2?'ZZ':null,labelX:742,labelY:104,labelScale:7,...(d?{cord:'M512 196C512 112 452 84 388 112C330 138 296 134 262 116',plug:[254,112,207]}:{}),eyes:px<24?'none':'shut'});
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 1024 1024"><defs><clipPath id="${id}"><path d="${q}"/></clipPath><filter id="${id}s" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+  ${o.flat?'':`<path d="${q}" fill="#000" opacity=".35" transform="translate(0 14)" filter="url(#${id}s)"/>`}<g clip-path="url(#${id})"><g transform="${d?'translate(100 108) scale(.8047)':'translate(-70 -32) scale(1.137)'}">${art}</g></g><path d="${q}" fill="none" stroke="${th==='acid'?'#3A3936':P.line}" stroke-width="${d===2?5:d===1?10:12}"/></svg>`}

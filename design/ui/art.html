@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=../system/fonts/fonts.css><style>body{margin:0;position:relative;overflow:hidden}</style><body><script src=../tokens/tokens.js></script><script src=../system/kit.js></script><script src=../tools/hint.js></script><script src=../tools/mouse.js></script><script>
+// ?v=awake|asleep (240 x 470) or ?v=empty (640 x 160, transparent), &t=acid|poster
+const q=new URLSearchParams(location.search),theme=q.get('t'),v=q.get('v'),acid=theme==='acid';
+if(v==='empty')document.body.innerHTML=bedSVG(640,160,{theme,cx:320,foldY:114,k:.2,rows:1});
+else{document.body.style.background=acid?'#060606':'#1F6B67';document.body.style.height='470px';
+document.body.innerHTML=`<svg width=240 height=470 style="position:absolute">${acid?floorGrid(240,470,'#F3EFE6',{horizon:150,rows:9,cols:9,opacity:.22}):halftone(0,0,240,300,11,30,(x,y)=>Math.max(0,(x-30)/210)*Math.max(0,1-y/250)*.9,'#F7EDD8',.45)}</svg>`+bedSVG(240,470,{theme,cx:120,foldY:330,k:.235,eyes:v==='awake'?'open':undefined,label:v==='awake'?null:'ZZ',lookX:10,lookY:4})}
+</script>

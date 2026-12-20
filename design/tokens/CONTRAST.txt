@@ -1,0 +1,4 @@
+theme     text/body  typed/body  bar/body  worst edge contrast over any background
+acid         20.26        5.91      5.78         4.21
+poster       15.03        4.65      3.92         3.88
+contrast     21.00        8.83     15.19         4.59

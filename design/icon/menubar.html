@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;font:13px system-ui}.b{height:37px;display:flex;align-items:center;gap:14px;padding:0 14px}.z{display:flex;gap:30px;padding:20px}</style><body><script src=menubar.js></script><script>
+const B=(bg,f)=>`<div class=b style="background:${bg};color:${f?'#fff':'#000'}">${['idle','active','off','mouse'].map(k=>`<span style="${f?'filter:invert(1)':''};display:flex">${mbSVG(k)}</span>`).join('')}<span>Wi-Fi &nbsp; 100% &nbsp; Sat 19 Dec 9:41</span></div>`;
+document.body.innerHTML=B('#EEF2F8')+B('#1b2338',1)+B('linear-gradient(90deg,#5fa5e8,#e6b5c4)')+`<div class=z>${['idle','active','off','mouse'].map(k=>mbSVG(k,120)).join('')}</div>`</script>

@@ -1,0 +1,34 @@
+<!doctype html><html lang=en><meta charset=utf8><link rel=stylesheet href=../system/fonts/fonts.css><link rel=stylesheet href=ui.css><style id=s></style>
+<style>body{width:1400px;padding:40px;box-sizing:border-box;display:grid;grid-template-columns:640px 640px;gap:40px;align-items:start}
+.ob{height:470px;display:grid;grid-template-columns:240px 1fr}.art{position:relative;overflow:hidden;border-right:1px solid var(--rule)}.acid .art{background:#060606}.poster .art{background:#1F6B67}.ob .tx{padding:34px 28px 24px}
+ol{margin:14px 0 16px;padding:0;list-style:none}ol li{display:grid;grid-template-columns:26px 1fr;margin-bottom:9px}ol li b{font:700 13px "Space Mono";color:var(--muted)}
+.note{font-size:12px;color:var(--muted);margin-top:14px}.wait{font:700 12px "Space Mono";display:flex;gap:8px;align-items:center;margin-top:14px}.wait i{width:10px;height:10px;border-radius:5px;border:2px solid var(--accent)}</style>
+<body><script src=../tokens/tokens.js></script><script src=../system/kit.js></script><script src=../tools/hint.js></script><script src=../tools/mouse.js></script><script>
+s.textContent=KIT_CSS;
+const q=new URLSearchParams(location.search),th=q.get('t')||'acid',acid=th==='acid';
+const kb=a=>`<div class=kb>${[...a].map(x=>`<span>${x}</span>`).join('')}</div>`,tl='<div class=tl><i></i><i></i><i></i></div>';
+const L=(t,o={},k=1)=>{const z=hintSize(t,o.size);return`<svg width="${(z.w+8)*k}" height="${(z.h+8)*k}" viewBox="-4 -4 ${z.w+8} ${z.h+8}" style="overflow:visible">${hintSVG(t,{theme:th,...o})}</svg>`};
+const tabs=on=>`<div class=tabs>${['Keys','Labels','Apps','About'].map(x=>`<div class="${x===on?'on':''}">${x}</div>`).join('')}</div>`;
+const disp=t=>`<div class="h"><span class=disp data-t="${t}">${t}</span></div>`;
+const win=(c,h='')=>document.body.insertAdjacentHTML('beforeend',`<div class="win ${th} ${h}">${tl}${c}</div>`);
+// 1 Labels
+const bg=['#FFFFFF','#8A8F98',"url(../review/photos/reef.jpg) center/300px","#111"];
+win(tabs('Labels')+`<div class=body><div class="panel"><div class=prev>${bg.map((b,i)=>`<div style="background:${b}">${[['FJ',12,16],['DK',66,16,1],['SL',120-28,60]].map(([t,x,y,n])=>`<span style="position:absolute;left:${x}px;top:${y}px">${L(t,{typed:n||0})}</span>`).join('')}</div>`).join('')}</div></div>
+<h4>Theme</h4><div class=cards>${[['Auto',null],['Acid','acid'],['Poster','poster'],['Contrast','contrast']].map(([n,t],i)=>`<div class="card ${i?'':'on'}"><div class=pv>${t?L('FJ',{theme:t},1.4):L('FJ',{theme:'acid'},1.4)+L('FJ',{theme:'poster'},1.4)}</div>${n}</div>`).join('')}</div>
+<div class=panel><div class=row><div>Size</div><div class=seg><div>S</div><div class=on>M</div><div>L</div></div></div>
+<div class=row><div>Label letters<small>Put the easiest keys first.</small></div><div style="display:flex;gap:8px"><div class=field>FJDKSLAGHRUEIOVNCPT</div><div class="btn q" style="padding:6px 9px">Reset</div></div></div></div></div>`);
+// 2 Keys
+win(tabs('Keys')+`<div class=body><h4>Shortcuts</h4><div class=panel><div class=row><div>Show Hints<small>Label everything you can click</small></div>${kb('⌃⌥F')}</div><div class=row><div>Search<small>Find a button or link by name</small></div>${kb('⌃⌥/')}</div><div class=row><div>Scroll<small>Scroll with H J K L</small></div>${kb('⌃⌥J')}</div></div>
+<h4>On the last letter</h4><div class=panel><div style="display:grid;grid-template-columns:repeat(4,1fr)">${[['','Click','click'],['⇧','Right-click','right'],['⌘','Double-click','double'],['⌥','Move only','move']].map(([k,n,m],i)=>`<div style="padding:14px;${i?'border-left:1px solid var(--rule)':''}">${L('FJ',{mode:m},2.2)}<div style="margin-top:8px">${k?k+'&nbsp; ':''}${n}</div></div>`).join('')}</div></div>
+<div class=panel style="margin:0"><div class=row><div>Return the pointer after clicking<small>Leave this off if menus or tooltips close too early.</small></div><div class=sw></div></div><div class=row><div>Open at login</div><div class="sw on"></div></div></div></div>`);
+// 3 Apps
+win(tabs('Apps')+`<div class=body><h4>Labels stay off in these apps</h4><div class=panel>${['Terminal','Blender','Remote Desktop'].map(a=>`<div class=row><div>${a}</div><div class="btn q">Remove</div></div>`).join('')}</div><div class="btn q">Add App…</div><div class=note style="margin:20px 0 0">Your shortcuts go straight to these apps, as if Hintkey were not running.</div></div>`);
+// 4 Apps, empty
+win(tabs('Apps')+`<div style="height:316px;position:relative;text-align:center;padding-top:26px"><div style="margin-bottom:4px;font:700 14px 'Space Mono'">Labels work in every app</div><div style="color:var(--muted);margin-bottom:14px">Add an app if its own shortcuts clash with Hintkey.</div><div class="btn q">Add App…</div>${bedSVG(640,316,{theme:th,cx:320,foldY:262,k:.2,rows:1})}</div>`);
+// 5 + 6 onboarding
+const art=(eyes,o={})=>`<svg width=240 height=470 viewBox="0 0 240 470" style="position:absolute">${acid?floorGrid(240,470,'#F3EFE6',{horizon:150,rows:9,cols:9,opacity:.22}):halftone(0,0,240,300,11,30,(x,y)=>Math.max(0,(x-30)/210)*Math.max(0,1-y/250)*.9,'#F7EDD8',.45)}</svg>${bedSVG(240,470,{theme:th,cx:120,foldY:330,k:.235,eyes,label:eyes?null:'ZZ',lookX:10,lookY:4})}`;
+win(`<div class=art>${art('open')}</div><div class=tx>${disp('One switch')}<div>macOS calls it Accessibility. Hintkey uses it to find the buttons on your screen, read the keys you type while hints are showing, and click for you.</div>
+<ol><li><b>1</b><span>Open Accessibility settings with the button below.</span></li><li><b>2</b><span>Turn on the switch next to Hintkey. macOS may ask for your password.</span></li><li><b>3</b><span>Come back here. This window updates by itself.</span></li></ol>
+<div style="margin:0 0 16px;padding-left:12px;border-left:3px solid var(--accent)">Nothing you type or see leaves your Mac.</div><div class=btn>Open Accessibility Settings</div><div class=wait><i></i>Waiting for the switch</div></div>`,'ob');
+win(`<div class=art>${art()}</div><div class=tx>${disp('You’re set')}<div style="margin-bottom:16px">Switch to any app and try these.</div><div class=panel><div class=row><div>Show Hints<small>Label everything you can click</small></div>${kb('⌃⌥F')}</div><div class=row><div>Search<small>Find a button or link by name</small></div>${kb('⌃⌥/')}</div><div class=row><div>Scroll<small>Scroll with H J K L</small></div>${kb('⌃⌥J')}</div></div><div style="margin-bottom:14px;font-size:12.5px;color:var(--muted)">Type a label to click it. Hold ⇧ on the last letter to right-click, ⌘ to double-click, ⌥ to only move the pointer. Esc leaves any mode.</div><div class=btn>Done</div></div>`,'ob');
+</script>

@@ -1,0 +1,12 @@
+<!doctype html><html lang=en><meta charset=utf8><link rel=stylesheet href=../system/fonts/fonts.css><style id=s></style><style>body{margin:0;width:660px;height:420px;position:relative;overflow:hidden;background:#EFE2C6;color:#1B2232}</style><body>
+<script src=../tokens/tokens.js></script><script src=../system/kit.js></script><script src=../tools/hint.js></script><script src=../tools/mouse.js></script><script src=../icon/icon.js></script><script>
+// Finder draws the icon names in black or white by system appearance, so each name sits on a mid-tone plate (about 4.5:1 with both).
+s.textContent=KIT_CSS;document.body.className='poster';const P=PAL.poster,q=new URLSearchParams(location.search),add=h=>document.body.insertAdjacentHTML('beforeend',h);
+add(`<svg width=660 height=420 style="position:absolute">${halftone(330,0,330,200,12,30,(x,y)=>Math.max(0,(x-380)/300)*(1-y/190)*.9,'#D94E22',.5)}
+<path d="M268 196H372M350 172L376 196L350 220" fill="none" stroke="#1B2232" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M268 196H352" stroke="#EFE2C6" stroke-width="2.5" stroke-dasharray="6 6"/></svg>`);
+add(`<div style="position:absolute;left:30px;top:26px;font-size:25px"><span class=disp data-t="Drag to install">Drag to install</span></div>`);
+for(const x of [110,430])add(`<div style="position:absolute;left:${x}px;top:259px;width:120px;height:24px;border-radius:12px;background:#38837E;border:1.5px solid #1B2232;box-sizing:border-box"></div>`);
+add(bedSVG(660,420,{theme:'poster',cx:330,foldY:376,k:.165,label:null,rows:1}));
+add(grainSVG(660,420,.11,'.35 .27 .16'));
+if(q.get('mock'))add(`<div style="position:absolute;left:106px;top:132px;z-index:60">${iconSVG(128)}</div><div style="position:absolute;left:434px;top:142px;width:112px;height:100px;border-radius:12px;background:#6CB4EE;z-index:60;box-shadow:inset 0 12px #57A0DC"></div><div style="position:absolute;top:262px;left:90px;width:160px;text-align:center;font:13px system-ui;z-index:60;color:#000">Hintkey</div><div style="position:absolute;top:262px;left:410px;width:160px;text-align:center;font:13px system-ui;z-index:60;color:#000">Applications</div>`);
+</script>
