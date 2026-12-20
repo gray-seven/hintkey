@@ -171,7 +171,11 @@ import Testing
     }
 
     @Test func hopelesslyCrowdedBadgesStayWithTheirTargets() {
-        let dots = (0..<100).map { CGRect(x: 100 + $0 % 10 * 8, y: 100 + $0 / 10 * 8, width: 7, height: 7) }
+        let dots = (0..<100).map { (index: Int) -> CGRect in
+            let column = index % 10
+            let row = index / 10
+            return CGRect(x: 100 + column * 8, y: 100 + row * 8, width: 7, height: 7)
+        }
         let placed = HintLayout.place(targets: dots, sizes: dots.map { _ in badge }, gap: 3, in: bounds)
         for (dot, rect) in zip(dots, placed) { #expect(dot.insetBy(dx: -8, dy: -8).intersects(rect)) }
     }
